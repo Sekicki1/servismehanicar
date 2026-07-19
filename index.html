@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <template id="__bundler_thumbnail"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#111111"/><circle cx="50" cy="50" r="18" fill="none" stroke="#ff3b30" stroke-width="4"/><rect x="46" y="10" width="8" height="14" fill="#ff3b30"/><rect x="46" y="76" width="8" height="14" fill="#ff3b30"/></svg></template>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #090909; font-family: 'Inter', -apple-system, sans-serif; }
+    ::selection { background: #ff3b30; color: #fff; }
+    @media (pointer: fine) { .om-cursor-layer { display: block; } }
+    @media (pointer: coarse) { .om-cursor-layer { display: none !important; } }
+    @media (max-width: 900px) { [data-nav-desktop] { display: none !important; } [data-nav-mobile-toggle] { display: flex !important; } }
+    @media (min-width: 901px) { [data-nav-mobile-toggle] { display: none !important; } [data-nav-mobile-panel] { display: none !important; } }
+    [data-nav-mobile-panel] { display: flex; }
+    @keyframes floatA { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(30px,-40px) rotate(12deg); } }
+    @keyframes floatB { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-40px,30px) rotate(-10deg); } }
+    @keyframes floatC { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(20px,25px) rotate(8deg); } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinSlowRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes blobMove1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(60px,-50px) scale(1.15); } }
+    @keyframes blobMove2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-70px,60px) scale(1.1); } }
+    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes sparkRise { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="position: relative; background: #090909; color: #f2f2f2; overflow-x: hidden; min-height: 100vh; cursor: auto;">
+
+  <div class="om-cursor-layer" style="display: none;">
+    <div ref="{{ setCursorRing }}" style="position: fixed; top: 0; left: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); pointer-events: none; z-index: 9999; transition: transform 0.15s ease, border-color 0.2s ease, width 0.2s ease, height 0.2s ease; will-change: transform;"></div>
+    <div ref="{{ setCursorDot }}" style="position: fixed; top: 0; left: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #ff3b30; pointer-events: none; z-index: 9999; will-change: transform;"></div>
+  </div>
+
+  <div ref="{{ setProgressBar }}" style="position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: linear-gradient(90deg, #ff3b30, #ff7a6e); z-index: 9998; box-shadow: 0 0 12px rgba(255,59,48,0.8);"></div>
+
+  <!-- BACKGROUND LAYER -->
+  <div style="position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;">
+    <div style="position: absolute; top: -10%; left: -10%; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(255,59,48,0.16), transparent 70%); filter: blur(60px); animation: blobMove1 22s ease-in-out infinite;"></div>
+    <div style="position: absolute; bottom: -15%; right: -10%; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.06), transparent 70%); filter: blur(70px); animation: blobMove2 26s ease-in-out infinite;"></div>
+    <div style="position: absolute; top: 40%; left: 55%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(255,59,48,0.10), transparent 70%); filter: blur(50px); animation: blobMove1 18s ease-in-out infinite reverse;"></div>
+
+    <svg style="position: absolute; top: 12%; left: 6%; width: 220px; opacity: 0.07; animation: floatA 24s ease-in-out infinite;" viewBox="0 0 200 90" fill="none"><path d="M10 65 Q30 30 70 28 L130 28 Q165 30 190 65 L190 70 L10 70 Z" stroke="#ffffff" stroke-width="2"></path><circle cx="55" cy="70" r="14" stroke="#ffffff" stroke-width="2"></circle><circle cx="150" cy="70" r="14" stroke="#ffffff" stroke-width="2"></circle></svg>
+
+    <svg style="position: absolute; top: 20%; right: 8%; width: 130px; opacity: 0.08; animation: spinSlow 40s linear infinite;" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="30" stroke="#ff3b30" stroke-width="2"></circle><circle cx="50" cy="50" r="8" stroke="#ff3b30" stroke-width="2"></circle><g stroke="#ff3b30" stroke-width="2"><rect x="46" y="4" width="8" height="14"></rect><rect x="46" y="82" width="8" height="14"></rect><rect x="4" y="46" width="14" height="8"></rect><rect x="82" y="46" width="14" height="8"></rect><rect x="16" y="16" width="8" height="14" transform="rotate(45 20 23)"></rect><rect x="76" y="70" width="8" height="14" transform="rotate(45 80 77)"></rect><rect x="70" y="16" width="14" height="8" transform="rotate(45 77 20)"></rect><rect x="16" y="70" width="14" height="8" transform="rotate(45 23 74)"></rect></g></svg>
+
+    <svg style="position: absolute; bottom: 18%; left: 12%; width: 100px; opacity: 0.07; animation: floatB 20s ease-in-out infinite;" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="34" stroke="#ffffff" stroke-width="2"></circle><circle cx="50" cy="50" r="20" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="50" cy="50" r="6" fill="#ffffff"></circle><circle cx="50" cy="20" r="3" fill="#ffffff"></circle><circle cx="50" cy="80" r="3" fill="#ffffff"></circle><circle cx="20" cy="50" r="3" fill="#ffffff"></circle><circle cx="80" cy="50" r="3" fill="#ffffff"></circle></svg>
+
+    <svg style="position: absolute; bottom: 8%; right: 18%; width: 90px; opacity: 0.08; animation: floatC 26s ease-in-out infinite;" viewBox="0 0 60 120" fill="none"><rect x="20" y="10" width="20" height="50" rx="4" stroke="#ff3b30" stroke-width="2"></rect><rect x="24" y="60" width="12" height="45" stroke="#ff3b30" stroke-width="2"></rect></svg>
+
+    <svg style="position: absolute; top: 55%; left: 3%; width: 110px; opacity: 0.06; animation: spinSlowRev 34s linear infinite;" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="38" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 8"></circle><circle cx="50" cy="50" r="16" stroke="#ffffff" stroke-width="2"></circle></svg>
+
+    <svg style="position: absolute; top: 68%; right: 6%; width: 130px; opacity: 0.07; animation: floatA 28s ease-in-out infinite reverse;" viewBox="0 0 100 60" fill="none"><path d="M10 20 L30 20 L36 8 L64 8 L70 20 L90 20" stroke="#ffffff" stroke-width="2"></path><rect x="8" y="20" width="84" height="10" rx="4" stroke="#ffffff" stroke-width="2"></rect></svg>
+
+    <svg style="position: absolute; top: 4%; right: 30%; width: 70px; opacity: 0.07; animation: floatB 18s ease-in-out infinite;" viewBox="0 0 40 100" fill="none"><rect x="10" y="10" width="20" height="16" rx="3" stroke="#ff3b30" stroke-width="2"></rect><rect x="15" y="26" width="10" height="60" stroke="#ff3b30" stroke-width="2"></rect></svg>
+
+    <sc-for list="{{ particles }}" as="p" hint-placeholder-count="0">
+      <div style="position: absolute; width: {{ p.size }}px; height: {{ p.size }}px; left: {{ p.left }}%; top: {{ p.top }}%; border-radius: 50%; background: #ff3b30; opacity: 0.5; animation: sparkRise {{ p.dur }}s ease-in-out infinite; animation-delay: {{ p.delay }}s;"></div>
+    </sc-for>
+  </div>
+
+  <!-- NAV -->
+  <nav ref="{{ setNav }}" style="position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(20px,5vw,48px); transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease, padding 0.4s ease; border-bottom: 1px solid transparent;">
+    <a href="#hero" style="display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; text-decoration: none; white-space: nowrap;"><img src="assets/logo.png" alt="Servis Mehaničar logo" style="width: 40px; height: 40px; object-fit: contain;">SERVIS <span style="color: #ff3b30;">MEHANIČAR</span></a>
+
+    <div data-nav-desktop="1" style="display: flex; align-items: center; gap: 36px;">
+      <a href="#usluge" style-hover="color:#ffffff" style="color: #d0d0d0; text-decoration: none; font-size: 14.5px; font-weight: 500; transition: color 0.25s ease;">Usluge</a>
+      <a href="#proces" style-hover="color:#ffffff" style="color: #d0d0d0; text-decoration: none; font-size: 14.5px; font-weight: 500; transition: color 0.25s ease;">Proces</a>
+      <a href="#zasto-mi" style-hover="color:#ffffff" style="color: #d0d0d0; text-decoration: none; font-size: 14.5px; font-weight: 500; transition: color 0.25s ease;">Zašto mi</a>
+      <a href="#utisci" style-hover="color:#ffffff" style="color: #d0d0d0; text-decoration: none; font-size: 14.5px; font-weight: 500; transition: color 0.25s ease;">Utisci</a>
+      <a href="#kontakt" style-hover="color:#ffffff" style="color: #d0d0d0; text-decoration: none; font-size: 14.5px; font-weight: 500; transition: color 0.25s ease;">Kontakt</a>
+    </div>
+    <div data-nav-desktop="1" style="display: flex; align-items: center; gap: 14px;">
+      <a href="#kontakt" onMouseMove="{{ onMagnetMove }}" onMouseLeave="{{ onMagnetLeave }}" style-hover="background:#ff3b30;color:#fff;box-shadow:0 0 24px rgba(255,59,48,0.5)" style="padding: 11px 24px; border-radius: 100px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(12px); color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; transition: all 0.3s cubic-bezier(.2,.8,.2,1); display: inline-block; white-space: nowrap;">Zakaži servis</a>
+    </div>
+
+    <button data-nav-mobile-toggle="1" onClick="{{ toggleMenu }}" aria-label="Meni" style="display: none; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer;">
+      <span style="width: 18px; height: 2px; background: #fff; display: block; transition: transform 0.3s ease; transform: {{ menuBar1Transform }};"></span>
+      <span style="width: 18px; height: 2px; background: #fff; display: block; transition: opacity 0.3s ease; opacity: {{ menuBar2Opacity }};"></span>
+      <span style="width: 18px; height: 2px; background: #fff; display: block; transition: transform 0.3s ease; transform: {{ menuBar3Transform }};"></span>
+    </button>
+  </nav>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-nav-mobile-panel="1" style="position: fixed; top: 78px; left: 16px; right: 16px; z-index: 499; padding: 22px; border-radius: 20px; background: rgba(14,14,14,0.92); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(20px); box-shadow: 0 30px 70px rgba(0,0,0,0.5); flex-direction: column; gap: 4px;">
+      <a href="#usluge" onClick="{{ closeMenu }}" style="padding: 14px 8px; color: #f0f0f0; text-decoration: none; font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.06);">Usluge</a>
+      <a href="#proces" onClick="{{ closeMenu }}" style="padding: 14px 8px; color: #f0f0f0; text-decoration: none; font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.06);">Proces</a>
+      <a href="#zasto-mi" onClick="{{ closeMenu }}" style="padding: 14px 8px; color: #f0f0f0; text-decoration: none; font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.06);">Zašto mi</a>
+      <a href="#utisci" onClick="{{ closeMenu }}" style="padding: 14px 8px; color: #f0f0f0; text-decoration: none; font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.06);">Utisci</a>
+      <a href="#kontakt" onClick="{{ closeMenu }}" style="padding: 14px 8px 8px; color: #f0f0f0; text-decoration: none; font-size: 16px; font-weight: 600;">Kontakt</a>
+      <a href="#kontakt" onClick="{{ closeMenu }}" style="margin-top: 10px; text-align: center; padding: 14px; border-radius: 100px; background: #ff3b30; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px;">Zakaži servis</a>
+    </div>
+  </sc-if>
+
+  <!-- HERO -->
+  <section id="hero" style="position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; padding: 140px clamp(20px,5vw,48px) 100px; max-width: 1360px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: {{ heroGridCols }}; gap: 64px; align-items: center; width: 100%;">
+      <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.9s cubic-bezier(.2,.8,.2,1), transform 0.9s cubic-bezier(.2,.8,.2,1);">
+        <div style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 100px; background: rgba(255,59,48,0.1); border: 1px solid rgba(255,59,48,0.3); font-size: 12.5px; font-weight: 700; letter-spacing: 1.5px; color: #ff6a5f; margin-bottom: 28px;">SERVIS MEHANIČAR · BEOGRAD</div>
+        <h1 style="font-size: clamp(36px,5.2vw,68px); line-height: 1.04; font-weight: 800; letter-spacing: -1.5px; margin: 0 0 24px; color: #ffffff;">Performanse se<br>ne kvare <span style="color: #ff3b30;">slučajno.</span></h1>
+        <p style="font-size: 18px; line-height: 1.6; color: #b5b5b5; max-width: 460px; margin: 0 0 40px;">Vrhunski servis za sve marke vozila — od redovnog održavanja do kompletne rekonstrukcije motora. Precizno. Brzo. Bez kompromisa.</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#kontakt" onMouseMove="{{ onMagnetMove }}" onMouseLeave="{{ onMagnetLeave }}" style-hover="box-shadow:0 0 40px rgba(255,59,48,0.6);transform:translateY(-2px)" style="padding: 17px 34px; border-radius: 100px; background: #ff3b30; color: #fff; text-decoration: none; font-weight: 700; font-size: 15.5px; box-shadow: 0 0 24px rgba(255,59,48,0.35); transition: all 0.3s cubic-bezier(.2,.8,.2,1); display: inline-block;">Zakaži servis</a>
+          <a href="tel:+381111234567" onMouseMove="{{ onMagnetMove }}" onMouseLeave="{{ onMagnetLeave }}" style-hover="background:rgba(255,255,255,0.12)" style="padding: 17px 34px; border-radius: 100px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px); color: #fff; text-decoration: none; font-weight: 700; font-size: 15.5px; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 10px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"></path></svg>Pozovi odmah</a>
+        </div>
+      </div>
+
+      <div data-reveal="scale" style="opacity: 0; transform: scale(0.92); transition: opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1); position: relative;">
+        <div style="position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4/5; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 40px 100px rgba(0,0,0,0.6);">
+          <img src="assets/hero-mechanic.png" alt="Mehaničar servisira premium vozilo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(9,9,9,0.85) 100%);"></div>
+        </div>
+
+        <div data-reveal="up" style="opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s; position: {{ statCardPosition }}; left: -36px; top: 36px; padding: 18px 22px; border-radius: 18px; background: rgba(20,20,20,0.6); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); min-width: 150px;">
+          <div data-count="15" style="font-size: 28px; font-weight: 800; color: #ffffff;">0</div>
+          <div style="font-size: 12.5px; color: #a8a8a8; margin-top: 2px;">godina iskustva</div>
+        </div>
+
+        <div data-reveal="up" style="opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease 0.35s, transform 0.8s ease 0.35s; position: {{ statCardPosition }}; right: -28px; top: 40px; padding: 18px 22px; border-radius: 18px; background: rgba(20,20,20,0.6); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); min-width: 150px;">
+          <div data-count="8500" style="font-size: 28px; font-weight: 800; color: #ffffff;">0</div>
+          <div style="font-size: 12.5px; color: #a8a8a8; margin-top: 2px;">vozila servisirano</div>
+        </div>
+
+        <div data-reveal="up" style="opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s; position: {{ statCardPosition }}; left: -20px; bottom: -24px; padding: 18px 22px; border-radius: 18px; background: rgba(20,20,20,0.6); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); min-width: 150px;">
+          <div style="display: flex; align-items: baseline; gap: 2px;"><span data-count="98" style="font-size: 28px; font-weight: 800; color: #ffffff;">0</span><span style="font-size: 20px; font-weight: 800; color: #ffffff;">%</span></div>
+          <div style="font-size: 12.5px; color: #a8a8a8; margin-top: 2px;">zadovoljnih klijenata</div>
+        </div>
+
+        <div data-reveal="up" style="opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease 0.65s, transform 0.8s ease 0.65s; position: {{ statCardPosition }}; right: 8px; bottom: -10px; padding: 14px 20px; border-radius: 18px; background: rgba(255,59,48,0.14); border: 1px solid rgba(255,59,48,0.4); backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #ff8079;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff8079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.6-.6-.6-2.6Z"></path></svg>Servis istog dana</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="usluge" style="position: relative; z-index: 1; padding: 160px clamp(20px,6vw,48px) 100px; max-width: 1360px; margin: 0 auto;">
+    <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; text-align: center; margin-bottom: 64px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff3b30; margin-bottom: 14px;">NAŠE USLUGE</div>
+      <h2 style="font-size: clamp(28px,4.2vw,44px); font-weight: 800; letter-spacing: -1px; margin: 0 0 16px; color: #fff;">Kompletna nega vašeg vozila</h2>
+      <p style="font-size: 17px; color: #a8a8a8; max-width: 560px; margin: 0 auto;">Od prve dijagnostike do poslednjeg zavrtnja — sve pod jednim krovom.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px;">
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><rect x="5" y="4" width="14" height="10" rx="1.4"></rect><path d="M9 8.5h6M9 11h4"></path><path d="M2 18.5h20l-1.6-2.5H3.6L2 18.5Z" stroke-linejoin="round"></path></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Dijagnostika motora</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Kompjuterska dijagnostika najnovije generacije otkriva svaki problem pre nego što postane skup.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.05s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 16v-3.5L5 8h4l2-2h4l2 2h2l2 4.5V16"></path><path d="M3 16h18M5 8h14"></path><circle cx="7.5" cy="16" r="1.6"></circle><circle cx="16.5" cy="16" r="1.6"></circle></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Popravka motora</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Od zamene zaptivki do kompletne rekonstrukcije — vraćamo snagu tamo gde pripada.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.1s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><path d="M12 3c3 4 6.5 8.2 6.5 12a6.5 6.5 0 0 1-13 0C5.5 11.2 9 7 12 3Z" stroke-linejoin="round"></path></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Zamena ulja i servis</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Redovno održavanje po fabričkim standardima, uz premium ulja i filtere.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.15s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Popravka kočnica</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Diskovi, pločice, ABS sistemi — vaša bezbednost je naš prioritet broj jedan.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.2s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v3M12 19v3M12 5c-5 0-5 4 0 4s5 4 0 4-5 4 0 4"></path></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Vešanje i amortizeri</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Vraćamo stabilnost i komfor vožnje na svakom putu i svakoj brzini.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.25s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="1.6" fill="#ff3b30"></circle></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Kvačilo</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Precizna zamena i podešavanje za savršen prenos snage.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.3s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M8 6v12M16 6v12"></path></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Menjač i transmisija</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Dijagnostika i popravka automatskih i manuelnih menjača.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.35s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"></path><path d="M12 6 9.8 4.3M12 6l2.2-1.7M12 18l-2.2 1.7M12 18l2.2 1.7M6 9.2 3.7 9.8M6 9.2l.4-2.9M18 9.2l2.3.6M18 9.2l-.4-2.9M6 14.8l-2.3-.6M6 14.8l.4 2.9M18 14.8l2.3-.6M18 14.8l-.4 2.9"></path></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Klima uređaji</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Punjenje, dezinfekcija i popravka — hladno kao prvog dana.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.4s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke-linejoin="round"></path></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Električni sistemi</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Od akumulatora do najsloženijih elektronskih modula.</p>
+      </div>
+
+      <div data-reveal="up" onMouseMove="{{ onCardTilt }}" onMouseLeave="{{ onCardTiltLeave }}" style-hover="border-color:rgba(255,59,48,0.5);box-shadow:0 0 40px rgba(255,59,48,0.15)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.45s, transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(10px);">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"></path></svg>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 20px 0 10px;">Tehnički pregled</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #a0a0a0; margin: 0;">Detaljna provera pre registracije ili dužeg putovanja.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="proces" style="position: relative; z-index: 1; padding: 100px clamp(20px,6vw,48px); max-width: 1100px; margin: 0 auto;">
+    <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; text-align: center; margin-bottom: 72px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff3b30; margin-bottom: 14px;">NAŠ PROCES</div>
+      <h2 style="font-size: clamp(28px,4.2vw,44px); font-weight: 800; letter-spacing: -1px; margin: 0; color: #fff;">Od pregleda do isporuke</h2>
+    </div>
+
+    <div style="position: relative; display: flex; flex-direction: column; gap: 0;">
+      <div style="position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; background: linear-gradient(180deg, rgba(255,59,48,0.6), rgba(255,255,255,0.1));"></div>
+
+      <div data-reveal="up" data-timeline-row="0" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; display: flex; gap: 28px; padding: 26px 0;">
+        <div data-timeline-circle="0" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: rgb(50,50,50); border: 1px solid rgba(255,59,48,0.2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff; z-index: 1; transition: all 0.4s cubic-bezier(.2,.8,.2,1);">1</div>
+        <div><h3 data-timeline-title="0" style="font-size: 21px; font-weight: 700; color: #fff; margin: 8px 0 6px; transition: color 0.4s ease;">Pregled</h3><p style="font-size: 14.5px; color: #a0a0a0; margin: 0; max-width: 520px;">Detaljan vizuelni i tehnički pregled vozila i razgovor o simptomima problema.</p></div>
+      </div>
+      <div data-reveal="up" data-timeline-row="1" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease 0.08s, transform 0.7s ease 0.08s; display: flex; gap: 28px; padding: 26px 0;">
+        <div data-timeline-circle="1" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: rgb(50,50,50); border: 1px solid rgba(255,59,48,0.2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff; z-index: 1; transition: all 0.4s cubic-bezier(.2,.8,.2,1);">2</div>
+        <div><h3 data-timeline-title="1" style="font-size: 21px; font-weight: 700; color: #fff; margin: 8px 0 6px; transition: color 0.4s ease;">Dijagnostika</h3><p style="font-size: 14.5px; color: #a0a0a0; margin: 0; max-width: 520px;">Kompjuterska dijagnostika precizno locira uzrok problema.</p></div>
+      </div>
+      <div data-reveal="up" data-timeline-row="2" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease 0.16s, transform 0.7s ease 0.16s; display: flex; gap: 28px; padding: 26px 0;">
+        <div data-timeline-circle="2" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: rgb(50,50,50); border: 1px solid rgba(255,59,48,0.2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff; z-index: 1; transition: all 0.4s cubic-bezier(.2,.8,.2,1);">3</div>
+        <div><h3 data-timeline-title="2" style="font-size: 21px; font-weight: 700; color: #fff; margin: 8px 0 6px; transition: color 0.4s ease;">Popravka</h3><p style="font-size: 14.5px; color: #a0a0a0; margin: 0; max-width: 520px;">Rad naših sertifikovanih majstora uz originalne delove i modernu opremu.</p></div>
+      </div>
+      <div data-reveal="up" data-timeline-row="3" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease 0.24s, transform 0.7s ease 0.24s; display: flex; gap: 28px; padding: 26px 0;">
+        <div data-timeline-circle="3" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: rgb(50,50,50); border: 1px solid rgba(255,59,48,0.2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff; z-index: 1; transition: all 0.4s cubic-bezier(.2,.8,.2,1);">4</div>
+        <div><h3 data-timeline-title="3" style="font-size: 21px; font-weight: 700; color: #fff; margin: 8px 0 6px; transition: color 0.4s ease;">Testiranje</h3><p style="font-size: 14.5px; color: #a0a0a0; margin: 0; max-width: 520px;">Probna vožnja i finalna provera pre nego što vam vratimo ključeve.</p></div>
+      </div>
+      <div data-reveal="up" data-timeline-row="4" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease 0.32s, transform 0.7s ease 0.32s; display: flex; gap: 28px; padding: 26px 0;">
+        <div data-timeline-circle="4" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: rgb(50,50,50); border: 1px solid rgba(255,59,48,0.2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff; z-index: 1; transition: all 0.4s cubic-bezier(.2,.8,.2,1);">5</div>
+        <div><h3 data-timeline-title="4" style="font-size: 21px; font-weight: 700; color: #fff; margin: 8px 0 6px; transition: color 0.4s ease;">Isporuka</h3><p style="font-size: 14.5px; color: #a0a0a0; margin: 0; max-width: 520px;">Detaljan izveštaj o izvršenim radovima i garancija na uslugu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="zasto-mi" style="position: relative; z-index: 1; padding: 100px clamp(20px,6vw,48px); max-width: 1360px; margin: 0 auto;">
+    <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; text-align: center; margin-bottom: 64px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff3b30; margin-bottom: 14px;">ZAŠTO MI</div>
+      <h2 style="font-size: clamp(28px,4.2vw,44px); font-weight: 800; letter-spacing: -1px; margin: 0; color: #fff;">Poverenje se zarađuje</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 40px;">
+      <div style="text-align: center; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><div data-count="15" style="font-size: 40px; font-weight: 800; color: #ff3b30;">0</div><div style="font-size: 13.5px; color: #a8a8a8; margin-top: 6px;">godina iskustva</div></div>
+      <div style="text-align: center; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><div data-count="8500" style="font-size: 40px; font-weight: 800; color: #ff3b30;">0</div><div style="font-size: 13.5px; color: #a8a8a8; margin-top: 6px;">servisiranih vozila</div></div>
+      <div style="text-align: center; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><div data-count="98" style="font-size: 40px; font-weight: 800; color: #ff3b30;">0%</div><div style="font-size: 13.5px; color: #a8a8a8; margin-top: 6px;">zadovoljnih klijenata</div></div>
+      <div style="text-align: center; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><div data-count="45" style="font-size: 40px; font-weight: 800; color: #ff3b30;">0min</div><div style="font-size: 13.5px; color: #a8a8a8; margin-top: 6px;">prosečna dijagnostika</div></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+      <div data-reveal="up" style-hover="transform:translateY(-6px);border-color:rgba(255,59,48,0.4)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><path d="m9 12 2 2 4-4" stroke-linecap="round"></path><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"></path></svg>
+        <h3 style="font-size: 17.5px; font-weight: 700; color: #fff; margin: 16px 0 8px;">Sertifikovani majstori</h3>
+        <p style="font-size: 14px; color: #a0a0a0; margin: 0; line-height: 1.55;">Tim sa decenijama iskustva na svim markama vozila.</p>
+      </div>
+      <div data-reveal="up" style-hover="transform:translateY(-6px);border-color:rgba(255,59,48,0.4)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.05s, transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a4 4 0 0 1 8 0v2"></path></svg>
+        <h3 style="font-size: 17.5px; font-weight: 700; color: #fff; margin: 16px 0 8px;">Originalni delovi</h3>
+        <p style="font-size: 14px; color: #a0a0a0; margin: 0; line-height: 1.55;">Koristimo isključivo OEM i kvalitetom potvrđene delove.</p>
+      </div>
+      <div data-reveal="up" style-hover="transform:translateY(-6px);border-color:rgba(255,59,48,0.4)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.1s, transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"></path></svg>
+        <h3 style="font-size: 17.5px; font-weight: 700; color: #fff; margin: 16px 0 8px;">Garancija na uslugu</h3>
+        <p style="font-size: 14px; color: #a0a0a0; margin: 0; line-height: 1.55;">Svaka izvedena usluga pokrivena je pisanom garancijom.</p>
+      </div>
+      <div data-reveal="up" style-hover="transform:translateY(-6px);border-color:rgba(255,59,48,0.4)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.15s, transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h9"></path></svg>
+        <h3 style="font-size: 17.5px; font-weight: 700; color: #fff; margin: 16px 0 8px;">Transparentne cene</h3>
+        <p style="font-size: 14px; color: #a0a0a0; margin: 0; line-height: 1.55;">Procenu cene dobijate pre nego što posao počne — bez skrivenih troškova.</p>
+      </div>
+      <div data-reveal="up" style-hover="transform:translateY(-6px);border-color:rgba(255,59,48,0.4)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.2s, transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+        <h3 style="font-size: 17.5px; font-weight: 700; color: #fff; margin: 16px 0 8px;">Servis istog dana</h3>
+        <p style="font-size: 14px; color: #a0a0a0; margin: 0; line-height: 1.55;">Većina intervencija se završava isti dan kada dovezete vozilo.</p>
+      </div>
+      <div data-reveal="up" style-hover="transform:translateY(-6px);border-color:rgba(255,59,48,0.4)" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease 0.25s, transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3"></path></svg>
+        <h3 style="font-size: 17.5px; font-weight: 700; color: #fff; margin: 16px 0 8px;">Moderna oprema</h3>
+        <p style="font-size: 14px; color: #a0a0a0; margin: 0; line-height: 1.55;">Dijagnostički alati najnovije generacije za sve marke vozila.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section style="position: relative; z-index: 1; padding: 60px 0; max-width: 1360px; margin: 0 auto; overflow: hidden;">
+    <div data-reveal="up" style="opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; text-align: center; margin-bottom: 36px; padding: 0 48px;">
+      <p style="font-size: 13.5px; font-weight: 600; letter-spacing: 1px; color: #888; margin: 0;">SERVISIRAMO SVE MARKE VOZILA</p>
+    </div>
+    <div style="position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);">
+      <div style="display: flex; gap: 64px; width: max-content; animation: marqueeScroll 32s linear infinite;">
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">BMW</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">MERCEDES-BENZ</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">AUDI</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">VOLKSWAGEN</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">PORSCHE</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">ŠKODA</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">VOLVO</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">TOYOTA</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">OPEL</span>
+        <span style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">RENAULT</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">BMW</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">MERCEDES-BENZ</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">AUDI</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">VOLKSWAGEN</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">PORSCHE</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">ŠKODA</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">VOLVO</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">TOYOTA</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">OPEL</span>
+        <span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #d0d0d0; letter-spacing: 0.5px; white-space: nowrap;">RENAULT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="utisci" style="position: relative; z-index: 1; padding: 100px clamp(20px,6vw,48px); max-width: 900px; margin: 0 auto;">
+    <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; text-align: center; margin-bottom: 56px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff3b30; margin-bottom: 14px;">UTISCI KLIJENATA</div>
+      <h2 style="font-size: clamp(28px,4.2vw,44px); font-weight: 800; letter-spacing: -1px; margin: 0; color: #fff;">Šta kažu naši klijenti</h2>
+    </div>
+
+    <div style="position: relative; padding: 44px 48px; border-radius: 26px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(16px); min-height: 260px; box-shadow: 0 30px 70px rgba(0,0,0,0.4);">
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; flex-wrap: wrap;">
+        <span style="color: #ff3b30; font-size: 18px;">★★★★★</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 100px; background: rgba(255,59,48,0.12); border: 1px solid rgba(255,59,48,0.35); font-size: 12px; font-weight: 700; color: #ff8079;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ff8079" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          Verifikovana recenzija
+        </span>
+      </div>
+      <p style="font-size: 20px; line-height: 1.6; color: #e8e8e8; margin: 0 0 28px; font-weight: 500;">"{{ activeTestimonial.quote }}"</p>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #ff3b30, #7a1a15); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 15px;">{{ activeTestimonial.initials }}</div>
+        <div><div style="font-weight: 700; color: #fff; font-size: 15px;">{{ activeTestimonial.name }}</div><div style="font-size: 13px; color: #999;">{{ activeTestimonial.car }}</div></div>
+      </div>
+
+      <div style="position: absolute; right: 40px; bottom: 40px; display: flex; gap: 10px;">
+        <button onClick="{{ prevTestimonial }}" style-hover="background:rgba(255,255,255,0.14)" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; font-size: 16px; transition: background 0.25s ease;">←</button>
+        <button onClick="{{ nextTestimonial }}" style-hover="background:rgba(255,255,255,0.14)" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; font-size: 16px; transition: background 0.25s ease;">→</button>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 8px; margin-top: 24px;">
+      <sc-for list="{{ testimonialDots }}" as="d" hint-placeholder-count="4">
+        <button onClick="{{ d.onClick }}" style="width: {{ d.width }}px; height: 8px; border-radius: 4px; border: none; background: {{ d.color }}; cursor: pointer; transition: all 0.3s ease; padding: 0;"></button>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section style="position: relative; z-index: 1; padding: 100px clamp(20px,6vw,48px); max-width: 1360px; margin: 0 auto;">
+    <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; text-align: center; margin-bottom: 56px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff3b30; margin-bottom: 14px;">REZULTATI</div>
+      <h2 style="font-size: clamp(28px,4.2vw,44px); font-weight: 800; letter-spacing: -1px; margin: 0; color: #fff;">Pre / Posle</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
+      <sc-for list="{{ beforeAfter }}" as="ba" hint-placeholder-count="3">
+        <div data-reveal="up" onMouseMove="{{ onCompareMove }}" style="opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/3; border: 1px solid rgba(255,255,255,0.1); cursor: ew-resize;">
+          <div style="position: absolute; inset: 0; background: repeating-linear-gradient(135deg, #201414, #201414 14px, #291818 14px, #291818 28px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+            <span style="font-family: monospace; font-size: 11.5px; color: rgba(255,120,110,0.6); letter-spacing: 0.5px;">{{ ba.afterLabel }}</span>
+          </div>
+          <div data-compare-clip="1" style="position: absolute; inset: 0; clip-path: inset(0 50% 0 0); background: repeating-linear-gradient(135deg, #151515, #151515 14px, #1b1b1b 14px, #1b1b1b 28px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; transition: clip-path 0.1s ease-out;">
+            <span style="font-family: monospace; font-size: 11.5px; color: rgba(255,255,255,0.45); letter-spacing: 0.5px;">{{ ba.beforeLabel }}</span>
+          </div>
+          <div data-compare-handle="1" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #ff3b30; box-shadow: 0 0 12px rgba(255,59,48,0.7); transition: left 0.1s ease-out;">
+            <div style="position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #ff3b30; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,0.4);">⇔</div>
+          </div>
+          <div style="position: absolute; bottom: 14px; left: 14px; padding: 6px 14px; border-radius: 100px; background: rgba(9,9,9,0.7); backdrop-filter: blur(8px); font-size: 12.5px; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">{{ ba.title }}</div>
+        <img src="./gemini_generated_image_9jpexr9jpexr9jpe-mrroi5a9-15se.png" alt="gemini_generated_image_9jpexr9jpexr9jpe" width="1408" height="768" style="max-width: 100%; height: 323px; display: block; object-fit: cover; width: 441px; aspect-ratio: 1408 / 768"></div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="position: relative; z-index: 1; padding: 100px clamp(20px,6vw,48px); max-width: 820px; margin: 0 auto;">
+    <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; text-align: center; margin-bottom: 56px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff3b30; margin-bottom: 14px;">PITANJA</div>
+      <h2 style="font-size: clamp(28px,4.2vw,44px); font-weight: 800; letter-spacing: -1px; margin: 0; color: #fff;">Često postavljana pitanja</h2>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <sc-for list="{{ faqDerived }}" as="f" hint-placeholder-count="5">
+        <div data-reveal="up" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); overflow: hidden;">
+          <button onClick="{{ f.onClick }}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px; background: transparent; border: none; text-align: left; cursor: pointer; color: #fff; font-size: 16.5px; font-weight: 600;">
+            <span>{{ f.q }}</span>
+            <span style="flex-shrink: 0; color: #ff3b30; font-size: 20px; transform: {{ f.iconTransform }}; transition: transform 0.3s ease;">+</span>
+          </button>
+          <div style="max-height: {{ f.maxHeight }}; overflow: hidden; transition: max-height 0.4s cubic-bezier(.2,.8,.2,1);">
+            <p style="margin: 0; padding: 0 26px 22px; font-size: 14.5px; line-height: 1.65; color: #a8a8a8;">{{ f.a }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontakt" style="position: relative; z-index: 1; padding: 100px clamp(20px,6vw,48px); max-width: 1360px; margin: 0 auto;">
+    <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; text-align: center; margin-bottom: 64px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff3b30; margin-bottom: 14px;">KONTAKT</div>
+      <h2 style="font-size: clamp(28px,4.2vw,44px); font-weight: 800; letter-spacing: -1px; margin: 0 0 16px; color: #fff;">Zakažite termin danas</h2>
+      <p style="font-size: 17px; color: #a8a8a8; max-width: 560px; margin: 0 auto;">Javite nam se ili posetite naš servis u Beogradu.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: start;">
+      <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease;">
+        <div style="border-radius: 22px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 28px; filter: grayscale(0.3) invert(0.92) contrast(0.9);">
+          <iframe title="Lokacija servisa na mapi" src="https://www.google.com/maps?q=Beogradska%20201%2C%20Sremčica%2C%2011253%20Beograd&amp;output=embed" width="100%" height="100%" style="border: 0; display: block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"></path></svg>
+            <div><div style="font-weight: 700; color: #fff; font-size: 15px;">Adresa</div><div style="color: #a8a8a8; font-size: 14.5px; margin-top: 3px;">Beogradska 201, Sremčica, 11253 Beograd</div></div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" style="flex-shrink: 0; margin-top: 2px;"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"></path></svg>
+            <div><div style="font-weight: 700; color: #fff; font-size: 15px;">Telefon</div><div style="color: #a8a8a8; font-size: 14.5px; margin-top: 3px;">+381 11 123 4567</div></div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" style="flex-shrink: 0; margin-top: 2px;"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 6 10 7 10-7"></path></svg>
+            <div><div style="font-weight: 700; color: #fff; font-size: 15px;">Email</div><div style="color: #a8a8a8; font-size: 14.5px; margin-top: 3px;">info@servismehanicar.rs</div></div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+            <div><div style="font-weight: 700; color: #fff; font-size: 15px;">Radno vreme</div><div style="color: #a8a8a8; font-size: 14.5px; margin-top: 3px;">Pon–Pet: 08–19h &nbsp;·&nbsp; Sub: 09–15h &nbsp;·&nbsp; Ned: neradan dan</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal="up" style="opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease 0.1s, transform 0.8s ease 0.1s; padding: 36px; border-radius: 24px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(18px); box-shadow: 0 30px 70px rgba(0,0,0,0.4);">
+        <sc-if value="{{ formSubmitted }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 40px 0; text-align: center;">
+            <div style="font-size: 40px; margin-bottom: 16px;">✓</div>
+            <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 8px;">Hvala vam!</h3>
+            <p style="font-size: 14.5px; color: #a8a8a8; margin: 0;">Kontaktiraćemo vas u najkraćem roku.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ formNotSubmitted }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ onFormSubmit }}" style="display: flex; flex-direction: column; gap: 16px;">
+            <input type="text" required="" placeholder="Vaše ime" style="padding: 15px 18px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 14.5px; font-family: inherit; outline: none;">
+            <input type="tel" required="" placeholder="Broj telefona" style="padding: 15px 18px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 14.5px; font-family: inherit; outline: none;">
+            <select required="" style="padding: 15px 18px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #d0d0d0; font-size: 14.5px; font-family: inherit; outline: none;">
+              <option value="">Odaberite uslugu</option>
+              <option>Dijagnostika motora</option>
+              <option>Popravka kočnica</option>
+              <option>Zamena ulja i servis</option>
+              <option>Ostalo</option>
+            </select>
+            <textarea placeholder="Opišite problem (opciono)" rows="3" style="padding: 15px 18px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 14.5px; font-family: inherit; outline: none; resize: vertical;"></textarea>
+            <button type="submit" style-hover="box-shadow:0 0 30px rgba(255,59,48,0.6)" style="margin-top: 6px; padding: 16px; border-radius: 12px; background: #ff3b30; border: none; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 0 20px rgba(255,59,48,0.35); transition: box-shadow 0.3s ease;">Pošalji zahtev</button>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="position: relative; z-index: 1; padding: 72px clamp(20px,6vw,48px) 36px; border-top: 1px solid rgba(255,255,255,0.08);">
+    <div style="max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 56px;">
+      <div>
+        <div style="font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 14px;">SERVIS <span style="color: #ff3b30;">MEHANIČAR</span></div>
+        <p style="font-size: 14px; color: #999; max-width: 320px; line-height: 1.6; margin: 0;">Premium auto servis u Beogradu — precizno, brzo, bez kompromisa.</p>
+      </div>
+      <div>
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #fff; margin-bottom: 18px;">USLUGE</div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a href="#usluge" style-hover="color:#ff3b30" style="color: #999; text-decoration: none; font-size: 14px; transition: color 0.25s ease;">Dijagnostika motora</a>
+          <a href="#usluge" style-hover="color:#ff3b30" style="color: #999; text-decoration: none; font-size: 14px; transition: color 0.25s ease;">Popravka kočnica</a>
+          <a href="#usluge" style-hover="color:#ff3b30" style="color: #999; text-decoration: none; font-size: 14px; transition: color 0.25s ease;">Zamena ulja</a>
+          <a href="#usluge" style-hover="color:#ff3b30" style="color: #999; text-decoration: none; font-size: 14px; transition: color 0.25s ease;">Klima uređaji</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #fff; margin-bottom: 18px;">KOMPANIJA</div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a href="#zasto-mi" style-hover="color:#ff3b30" style="color: #999; text-decoration: none; font-size: 14px; transition: color 0.25s ease;">Zašto mi</a>
+          <a href="#utisci" style-hover="color:#ff3b30" style="color: #999; text-decoration: none; font-size: 14px; transition: color 0.25s ease;">Utisci</a>
+          <a href="#kontakt" style-hover="color:#ff3b30" style="color: #999; text-decoration: none; font-size: 14px; transition: color 0.25s ease;">Kontakt</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #fff; margin-bottom: 18px;">PRATITE NAS</div>
+        <div style="display: flex; gap: 12px;">
+          <a href="#" aria-label="Instagram" style-hover="background:#ff3b30;border-color:#ff3b30" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; transition: all 0.25s ease;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></a>
+          <a href="#" aria-label="Facebook" style-hover="background:#ff3b30;border-color:#ff3b30" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; transition: all 0.25s ease;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 8h-2a2 2 0 0 0-2 2v10M9 13h4"></path><circle cx="12" cy="12" r="9"></circle></svg></a>
+          <a href="#" aria-label="YouTube" style-hover="background:#ff3b30;border-color:#ff3b30" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; transition: all 0.25s ease;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="3"></rect><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"></path></svg></a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width: 1360px; margin: 0 auto; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <span style="font-size: 13px; color: #777;">© 2026 Servis Mehaničar. Sva prava zadržana.</span>
+      <span style="font-size: 13px; color: #777;">Beograd, Srbija</span>
+    </div>
+  </footer>
+
+  <sc-if value="{{ showCookieBanner }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; left: 20px; right: 20px; bottom: 20px; z-index: 700; max-width: 620px; margin: 0 auto; padding: 22px 26px; border-radius: 20px; background: rgba(17,17,17,0.85); border: 1px solid rgba(255,255,255,0.14); backdrop-filter: blur(20px); box-shadow: 0 30px 70px rgba(0,0,0,0.55); display: flex; flex-wrap: wrap; align-items: center; gap: 18px;">
+      <div style="display: flex; align-items: flex-start; gap: 12px; flex: 1 1 260px;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.6" style="flex-shrink: 0; margin-top: 1px;"><path d="M21 12.5A9 9 0 1 1 11.5 3c0 1.5 1 3 2.5 3s2 1.5 2 2.5c1 0 2.5.5 2.5 2s1.5 1.5 2.5 2Z"></path><circle cx="9" cy="9.5" r="1"></circle><circle cx="8.5" cy="14.5" r="1"></circle><circle cx="13" cy="16" r="1"></circle><circle cx="14.5" cy="11.5" r="1"></circle></svg>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: #c9c9c9;">Koristimo kolačiće da bismo poboljšali vaše iskustvo na sajtu i analizirali posećenost. Nastavkom korišćenja slažete se sa upotrebom kolačića.</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-shrink: 0;">
+        <button onClick="{{ declineCookies }}" style-hover="background:rgba(255,255,255,0.14)" style="padding: 11px 18px; border-radius: 100px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background 0.25s ease; white-space: nowrap;">Samo neophodni</button>
+        <button onClick="{{ acceptCookies }}" style-hover="box-shadow:0 0 24px rgba(255,59,48,0.5)" style="padding: 11px 20px; border-radius: 100px; background: #ff3b30; border: none; color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 0 16px rgba(255,59,48,0.35); transition: box-shadow 0.3s ease; white-space: nowrap;">Prihvati sve</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { testimonialIndex: 0, faqOpen: 0, formSubmitted: false, isMobile: false, menuOpen: false, cookieChoice: null };
+
+  testimonials = [
+    { initials: "MJ", name: "Marko Jovanović", car: "Mercedes-Benz C220d", quote: "Konačno servis koji objasni šta rade pre nego što uzmu novac. Dijagnostika je bila gotova za pola sata, a auto radi bolje nego kad sam ga kupio." },
+    { initials: "AP", name: "Ana Petrović", car: "Audi Q5", quote: "Menjala sam kočnice i amortizere — profesionalizam na svakom koraku, a cena je bila tačno onakva kakvu su najavili." },
+    { initials: "NI", name: "Nikola Ilić", car: "BMW 330i", quote: "Vozim performance auto i ne dam ga bilo kome. Ovde znaju šta rade — preciznost kao iz fabrike." },
+    { initials: "JR", name: "Jelena Radović", car: "Volkswagen Golf 7", quote: "Doveden auto ujutru sa kvarom na menjaču, uveče sam ga vozila kući. Same-day servis stvarno postoji." }
+  ];
+
+  faqItems = [
+    { q: "Da li dajete garanciju na izvedene usluge?", a: "Da, svaka izvedena usluga i ugrađeni deo pokriveni su pisanom garancijom čiji rok zavisi od vrste intervencije." },
+    { q: "Koje delove koristite prilikom popravke?", a: "Koristimo isključivo originalne (OEM) delove ili delove renomiranih proizvođača ekvivalentnog kvaliteta, uz vašu saglasnost pre ugradnje." },
+    { q: "Koliko traje standardni servis vozila?", a: "Redovan servis i većina intervencija se završavaju isti dan — javićemo vam tačno vreme nakon dijagnostike." },
+    { q: "Da li mogu dobiti procenu cene unapred?", a: "Apsolutno. Nakon dijagnostike dobijate detaljnu i transparentnu ponudu pre nego što bilo šta uradimo na vozilu." },
+    { q: "Da li servisirate sve marke i modele vozila?", a: "Da, naš tim i oprema pokrivaju sve marke — od masovnih modela do premium i performance vozila." }
+  ];
+
+  beforeAfter = [
+    { title: "Motorni prostor", beforeLabel: "PRE — motor pre generalnog servisa", afterLabel: "POSLE — motor nakon kompletnog servisa" },
+    { title: "Kočioni sistem", beforeLabel: "PRE — istrošeni diskovi i pločice", afterLabel: "POSLE — novi kočioni sistem" },
+    { title: "Enterijer i detaljing", beforeLabel: "PRE — pre detaljnog čišćenja", afterLabel: "POSLE — nakon detaljinga" }
+  ];
+
+  particles = Array.from({ length: 22 }, (_, i) => ({
+    size: 2 + (i % 4),
+    left: (i * 37) % 100,
+    top: (i * 53) % 100,
+    dur: 8 + (i % 6) * 2,
+    delay: (i % 10) * 0.6
+  }));
+
+  componentDidMount() {
+    this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const savedConsent = localStorage.getItem("sm_cookie_consent");
+    if (savedConsent) this.state.cookieChoice = savedConsent;
+
+    this._mq = window.matchMedia("(max-width: 900px)");
+    const syncMobile = () => this.setState({ isMobile: this._mq.matches, menuOpen: this._mq.matches ? this.state.menuOpen : false });
+    syncMobile();
+    this._mq.addEventListener("change", syncMobile);
+
+    this._onScroll = () => {
+      const st = document.documentElement.scrollTop || document.body.scrollTop;
+      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = h > 0 ? (st / h) * 100 : 0;
+      if (this.progressBar) this.progressBar.style.width = pct + "%";
+      if (this.navEl) {
+        if (st > 40) {
+          this.navEl.style.background = "rgba(9,9,9,0.72)";
+          this.navEl.style.backdropFilter = "blur(16px)";
+          this.navEl.style.borderColor = "rgba(255,255,255,0.08)";
+          this.navEl.style.padding = "14px 48px";
+        } else {
+          this.navEl.style.background = "transparent";
+          this.navEl.style.backdropFilter = "none";
+          this.navEl.style.borderColor = "transparent";
+          this.navEl.style.padding = "22px 48px";
+        }
+      }
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+
+    if (!this.reducedMotion) {
+      this._onMouseMove = (e) => {
+        if (this.cursorDot) this.cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        if (this.cursorRing) this.cursorRing.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      };
+      window.addEventListener("mousemove", this._onMouseMove);
+
+      document.addEventListener("mouseover", this._onHoverCheck = (e) => {
+        if (!this.cursorRing) return;
+        const interactive = e.target.closest("a, button, input, textarea, select");
+        this.cursorRing.style.width = interactive ? "56px" : "36px";
+        this.cursorRing.style.height = interactive ? "56px" : "36px";
+        this.cursorRing.style.marginTop = interactive ? "-28px" : "-18px";
+        this.cursorRing.style.marginLeft = interactive ? "-28px" : "-18px";
+        this.cursorRing.style.borderColor = interactive ? "rgba(255,59,48,0.7)" : "rgba(255,255,255,0.35)";
+      });
+    }
+
+    if (this.root) {
+      const revealEls = this.root.querySelectorAll("[data-reveal]");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0) scale(1)";
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach((el) => io.observe(el));
+
+      const countEls = this.root.querySelectorAll("[data-count]");
+      const countIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            this.animateCount(entry.target);
+            countIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      countEls.forEach((el) => countIO.observe(el));
+
+      this.timelineItems = Array.from(this.root.querySelectorAll("[data-timeline-row]")).map((row) => {
+        const idx = row.getAttribute("data-timeline-row");
+        return {
+          row,
+          circle: this.root.querySelector(`[data-timeline-circle="${idx}"]`),
+          title: this.root.querySelector(`[data-timeline-title="${idx}"]`)
+        };
+      });
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const band = 260;
+      this._onTimelineScroll = () => {
+        const vCenter = window.innerHeight / 2;
+        this.timelineItems.forEach(({ row, circle, title }) => {
+          if (!circle || !title) return;
+          const rect = row.getBoundingClientRect();
+          const rowCenter = rect.top + rect.height / 2;
+          const dist = Math.abs(rowCenter - vCenter);
+          const t = Math.max(0, Math.min(1, 1 - dist / band));
+          const r = Math.round(lerp(50, 255, t));
+          const g = Math.round(lerp(50, 59, t));
+          const b = Math.round(lerp(50, 48, t));
+          circle.style.background = `rgb(${r},${g},${b})`;
+          circle.style.borderColor = `rgba(255,59,48,${lerp(0.2, 1, t)})`;
+          circle.style.boxShadow = `0 0 ${Math.round(lerp(0, 45, t))}px rgba(255,59,48,${lerp(0, 0.85, t)})`;
+          circle.style.transform = `scale(${lerp(1, 1.28, t)})`;
+          title.style.color = `rgb(${Math.round(lerp(255, 255, t))},${Math.round(lerp(255, 106, t))},${Math.round(lerp(255, 95, t))})`;
+          title.style.textShadow = `0 0 ${Math.round(lerp(0, 24, t))}px rgba(255,59,48,${lerp(0, 0.5, t)})`;
+        });
+      };
+      window.addEventListener("scroll", this._onTimelineScroll, { passive: true });
+      this._onTimelineScroll();
+    }
+
+    this._testimonialTimer = setInterval(() => {
+      this.setState((s) => ({ testimonialIndex: (s.testimonialIndex + 1) % this.testimonials.length }));
+    }, 6000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+    if (this._mq) this._mq.removeEventListener("change", this._syncMobile);
+    if (this._onTimelineScroll) window.removeEventListener("scroll", this._onTimelineScroll);
+    if (this._onMouseMove) window.removeEventListener("mousemove", this._onMouseMove);
+    if (this._onHoverCheck) document.removeEventListener("mouseover", this._onHoverCheck);
+    clearInterval(this._testimonialTimer);
+  }
+
+  animateCount(el) {
+    const target = parseFloat(el.getAttribute("data-count"));
+    const suffix = el.textContent.replace(/^0/, "").replace(/^[0-9]*/, "") || "";
+    const suf = el.textContent.match(/[a-zA-Z%]+$/) ? el.textContent.match(/[a-zA-Z%]+$/)[0] : "";
+    const duration = 1400;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val.toLocaleString("sr-RS") + suf;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  onMagnetMove(e) {
+    if (this.reducedMotion) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.25;
+    const y = (e.clientY - r.top - r.height / 2) * 0.35;
+    el.style.transform = `translate(${x}px, ${y}px)`;
+  }
+  onMagnetLeave(e) {
+    e.currentTarget.style.transform = "translate(0,0)";
+  }
+
+  onCardTilt(e) {
+    if (this.reducedMotion) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(700px) rotateX(${py * -8}deg) rotateY(${px * 8}deg) translateY(-4px)`;
+  }
+  onCardTiltLeave(e) {
+    e.currentTarget.style.transform = "translateY(0)";
+  }
+
+  onCompareMove(e) {
+    if (this.reducedMotion) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    let pct = ((e.clientX - r.left) / r.width) * 100;
+    pct = Math.max(4, Math.min(96, pct));
+    const clip = el.querySelector("[data-compare-clip]");
+    const handle = el.querySelector("[data-compare-handle]");
+    if (clip) clip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    if (handle) handle.style.left = pct + "%";
+  }
+
+  onFormSubmit(e) {
+    e.preventDefault();
+    this.setState({ formSubmitted: true });
+  }
+
+  renderVals() {
+    return {
+      setRoot: (el) => { this.root = el; },
+      setCursorDot: (el) => { this.cursorDot = el; },
+      setCursorRing: (el) => { this.cursorRing = el; },
+      setProgressBar: (el) => { this.progressBar = el; },
+      setNav: (el) => { this.navEl = el; },
+      onMagnetMove: (e) => this.onMagnetMove(e),
+      onMagnetLeave: (e) => this.onMagnetLeave(e),
+      onCardTilt: (e) => this.onCardTilt(e),
+      onCardTiltLeave: (e) => this.onCardTiltLeave(e),
+      onCompareMove: (e) => this.onCompareMove(e),
+      onFormSubmit: (e) => this.onFormSubmit(e),
+      particles: this.particles,
+      beforeAfter: this.beforeAfter,
+      activeTestimonial: this.testimonials[this.state.testimonialIndex],
+      testimonialDots: this.testimonials.map((t, i) => ({
+        width: i === this.state.testimonialIndex ? 26 : 8,
+        color: i === this.state.testimonialIndex ? "#ff3b30" : "rgba(255,255,255,0.2)",
+        onClick: () => this.setState({ testimonialIndex: i })
+      })),
+      nextTestimonial: () => this.setState((s) => ({ testimonialIndex: (s.testimonialIndex + 1) % this.testimonials.length })),
+      prevTestimonial: () => this.setState((s) => ({ testimonialIndex: (s.testimonialIndex - 1 + this.testimonials.length) % this.testimonials.length })),
+      faqDerived: this.faqItems.map((f, i) => ({
+        q: f.q,
+        a: f.a,
+        iconTransform: this.state.faqOpen === i ? "rotate(45deg)" : "rotate(0deg)",
+        maxHeight: this.state.faqOpen === i ? "300px" : "0px",
+        onClick: () => this.setState((s) => ({ faqOpen: s.faqOpen === i ? -1 : i }))
+      })),
+      formSubmitted: this.state.formSubmitted,
+      formNotSubmitted: !this.state.formSubmitted,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      menuBar1Transform: this.state.menuOpen ? "translateY(7px) rotate(45deg)" : "none",
+      menuBar2Opacity: this.state.menuOpen ? "0" : "1",
+      menuBar3Transform: this.state.menuOpen ? "translateY(-7px) rotate(-45deg)" : "none",
+      heroGridCols: this.state.isMobile ? "1fr" : "1.1fr 0.9fr",
+      statCardPosition: this.state.isMobile ? "static" : "absolute",
+      showCookieBanner: !this.state.cookieChoice,
+      acceptCookies: () => { localStorage.setItem("sm_cookie_consent", "accepted"); this.setState({ cookieChoice: "accepted" }); },
+      declineCookies: () => { localStorage.setItem("sm_cookie_consent", "declined"); this.setState({ cookieChoice: "declined" }); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>
